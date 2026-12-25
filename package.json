@@ -1,0 +1,38 @@
+{
+	"name": "pi-diagnose",
+	"version": "0.1.0",
+	"description": "Observer-only failure event log for the pi coding agent: records compaction failures, tool errors and provider HTTP errors as machine-readable session entries, with a /diagnose timeline and a counts/sizes compaction diff.",
+	"keywords": [
+		"pi-package",
+		"pi",
+		"coding-agent",
+		"extension",
+		"diagnostics",
+		"failure-log"
+	],
+	"type": "module",
+	"license": "SEE LICENSE IN LICENSE",
+	"author": "drg407",
+	"pi": {
+		"extensions": [
+			"./src/index.ts"
+		]
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": ">=1.5.0"
+	},
+	"peerDependenciesMeta": {
+		"@earendil-works/pi-coding-agent": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@earendil-works/pi-coding-agent": "latest",
+		"@types/node": "^22.0.0",
+		"typescript": "7.1.2"
+	},
+	"scripts": {
+		"test": "node --experimental-strip-types test/core.test.ts",
+		"typecheck": "tsc --noEmit"
+	}
+}
